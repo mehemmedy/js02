@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Sert Yoxlama</h1>
+    <span>Yasinizi daxil edin</span>
+    <input type="number" id="yas">
+    <p>HAnsi bilet novunu secirsiniz?</p>
+    <input type="radio" name="bilet" id="v"><span>Vip Bilet</span>
+    <input type="radio" name="bilet" id="s"><span>Standart bilet</span><br><br>
+    <span>sexsiyyet vesiqeniz varmi</span>
+    <input type="checkbox" name="" id="sexsiyyet">
+    <button onclick="bilet()">Yoxla</button>
+    <p id="msj"></p><br><br>
+
+    <hr>
+
+    <h1>Avtomobil Kirayesi</h1><br>
+    <span>YAsinizi daxil edin:</span>
+    <input type="number" id="yas2"><br>
+    <span>Suruculuk vesiqeniz varmi</span>
+    <input type="checkbox" id="vesiqe"><br>
+    <span>Luks avtomobil isteyirsiniz?</span>
+    <input type="checkbox" id="luks"><br>
+    <span>Depozit odemeye hazirsiniz</span>
+    <input type="checkbox" id="dep"><br>
+    <button onclick="almaq()">Yoxla</button>
+    <p id="msj2"></p><br><br>
+    <hr>
+
+
+    <h1>Təhsil və İcarə Seçimi</h1>
+    <label>Yaşınızı daxil edin:</label>
+    <input type="number" id="yas3" placeholder="Yaşınızı yazın">
+    <br><br>
+    <p>Təhsil səviyyəsini seçin:</p>
+    <input type="radio" checked name="tehsil" id="orta"> Orta məktəb
+    <input type="radio" name="tehsil" id="bakalavr"> Bakalavr
+    <input type="radio" name="tehsil" id="magistr"> Magistr
+    <input type="radio" name="tehsil" id="doktor"> Doktorantura
+    <br><br>
+    <p>İcarə növünü seçin:</p>
+    <input type="radio" name="icare" id="ev" value="Ev"> Ev
+    <input type="radio" name="icare" id="ofis" value="Ofis"> Ofis
+    <input type="radio" name="icare" id="avto" value="Avtomobil"> Avtomobil
+    <br><br>
+    <p>İcarənin təklif olunduğu bölgə:</p>
+    <input type="radio" checked name="bolge" id="mərkəz"> Şəhər mərkəzi
+    <input type="radio" name="bolge" id="kənar"> Kənar bölgə
+    <br><br>
+    <span>Əlavə əşyalar tələb olunurmu? </span>
+    <input type="checkbox" id="elave">
+    <span> (Mebel, Kondisioner, Paltaryuyan)</span>
+
+    <br><br>
+
+    <button onclick="yoxla3()">Yoxla</button>
+    <p id="msj3"></p>
+    <script>
+        const yas3 = document.getElementById("yas3");
+        const msj3 = document.getElementById("msj3");
+        const orta = document.getElementById("orta");
+        const bakalavr = document.getElementById("bakalavr");
+        const magistr = document.getElementById("magistr");
+        const doktor = document.getElementById("doktor");
+
+        const ev = document.getElementById("ev");
+        const ofis = document.getElementById("ofis");
+        const avto = document.getElementById("avto");
+
+        const merkez = document.getElementById("mərkəz");
+        const kenar = document.getElementById("kənar");
+
+        const elave = document.getElementById("elave");
+        function yoxla3() {
+            msj3.innerHTML = (yas3.value < 18) ? 'yasiniz 18 den kicikdir' :
+                    (ofis.checked) ? `${ev1('Ofis')}` :
+                        (ev.checked) ? `${ev1('Ev')}` :
+                            (avto.checked) ? `${ev1('Avtomobil')}` : 'Tehsil seviyenize uygun secimler teklif olunur'
+        }
+        function ev1(x) {
+            return `${x} icaresi teklif olnur.Qiymet ${(merkez.checked) ? 'Yuksek' : 'Orta'}. ${(elave.checked)?'Əlavə əşyalar tələb olunur:Mebel, Kondisioner, Paltaryuyan':''}`
+        }
+
+
+        const yas2 = document.getElementById('yas2');
+        const vesiqe = document.getElementById('vesiqe');
+        const luks = document.getElementById('luks');
+        const dep = document.getElementById('dep');
+        const msj2 = document.getElementById('msj2');
+        function almaq() {
+            let luks1 = (luks.checked) ? 'luks avtomobil' : 'adi avtomobil'
+            msj2.innerHTML = (yas2.value < 18) ? 'Yasiniz 18-den kicikdir.avomobil verilmeyecek' :
+                (!vesiqe.checked) ? 'suruculuk vesiqesi teleb olunur' :
+                    (luks.checked && dep.checked) ? 'luks avtomobil verilir.depozit alindi' :
+                        (luks.checked) ? 'Luks avtomobil kiraye veilir.ancaq depozit teleb olunur' :
+                            (dep.checked) ? 'Adi avtomobil kiraye verilecek.depozit alindi' : 'Eger depozit odemeseniz.adi avtomobil kiraye verilecek'
+
+        }
+
+
+        const yas = document.getElementById('yas')
+        const v = document.getElementById('v')
+        const s = document.getElementById('s')
+        const msj = document.getElementById('msj')
+        const sexsiyyet = document.getElementById('sexsiyyet')
+        function bilet() {
+            msj.innerHTML = (yas.value < 18) ? 'Yasiniz 18 den kicikdir.Giris icaze verilmir' :
+                (v.checked) ? 'VIP bilet ile daxil oldunuz' :
+                    (s.checked) ? 'Standart bilet ile daxil oldunuz' :
+                        (sexsiyyet.checked) ? 'Sexsiyyet vesiqesi ile daxil oldunuz' : 'Bilet ve ya seksiyyet vesiqesi teleb olunur'
+        }
+    </script>
+</body>
+
+</html>
